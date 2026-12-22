@@ -1,0 +1,13 @@
+# Raw Olist CSVs (download from Kaggle; too large and not ours to redistribute)
+data/
+
+# Old copy of scripts/01_ddl/01 (kept on disk, not published)
+ddl/
+
+# Power BI temporary files
+*.pbix.bak
+powerbi/.pbi/
+# Power BI project: local settings and data cache stay on this machine
+powerbi/project/**/.pbi/localSettings.json
+powerbi/project/**/.pbi/cache.abf
+~$*

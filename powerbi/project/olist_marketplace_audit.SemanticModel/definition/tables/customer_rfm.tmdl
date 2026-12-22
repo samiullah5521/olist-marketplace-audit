@@ -1,0 +1,103 @@
+table customer_rfm
+	lineageTag: 315e101a-0b20-5fd9-ab5e-c297def3f224
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: 09a02e54-214b-5dfa-962e-a121ce1d38d8
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = User
+
+	column orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 49d4a833-de90-5475-bc69-61f7fde54e9a
+		summarizeBy: none
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = User
+
+	column monetary
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a579ca91-1ec8-5cf2-9e16-c13ee745d9fe
+		summarizeBy: none
+		sourceColumn: monetary
+
+		annotation SummarizationSetBy = User
+
+	column first_purchase
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f9eb027c-9f1e-5d5f-a4fb-00d744a43e0e
+		summarizeBy: none
+		sourceColumn: first_purchase
+
+		annotation SummarizationSetBy = User
+
+	column last_purchase
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cf9974f7-7c5f-5697-8c81-7c56e2755d7a
+		summarizeBy: none
+		sourceColumn: last_purchase
+
+		annotation SummarizationSetBy = User
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b780551f-2a71-52b3-a6fe-e1df28941321
+		summarizeBy: none
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = User
+
+	column avg_review
+		dataType: double
+		formatString: 0.00
+		lineageTag: c38f6c1e-82c5-581a-adf9-46db9562f167
+		summarizeBy: none
+		sourceColumn: avg_review
+
+		annotation SummarizationSetBy = User
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 74966e40-9a66-557c-90ef-c63949055295
+		summarizeBy: none
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = User
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: ecc8df26-83cf-55fb-bec4-78af8b43e4c5
+		summarizeBy: none
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = User
+
+	column segment
+		dataType: string
+		lineageTag: e6ebd0b7-cdb1-5c1a-ad79-855254c32857
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = User
+
+	partition customer_rfm = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Data = Source{[Schema="rpt",Item="dim_customer_rfm"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

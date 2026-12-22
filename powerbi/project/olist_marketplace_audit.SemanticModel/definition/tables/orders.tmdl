@@ -1,0 +1,452 @@
+table orders
+	lineageTag: e6c3e1eb-b46d-5138-bd08-883ee8d92223
+
+	measure Orders = DISTINCTCOUNT ( orders[order_id] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: a3b186ad-b44b-5748-b1c4-04592e5f61c8
+
+	measure 'Product GMV' = SUM ( orders[product_gmv] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 86647713-e497-582e-8806-84c03fba041e
+
+	measure 'Freight Charged' = SUM ( orders[freight_charged] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 65a0a845-85bd-5c8f-b98e-29cd3539429c
+
+	measure 'Freight % of GMV' = DIVIDE ( [Freight Charged], [Product GMV] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: f6a853e4-b060-5d83-a3c4-56425d6426a3
+
+	measure 'Avg Order GMV' = DIVIDE ( [Product GMV], [Orders] )
+		formatString: #,0.00
+		displayFolder: Sales
+		lineageTag: 7ea5f314-3e65-536a-b1b7-9fd4caf47120
+
+	measure Customers = DISTINCTCOUNT ( orders[customer_unique_id] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: fd40fcca-3e32-5d3a-ac6c-7bd3b49bd15e
+
+	measure 'GMV LY' = CALCULATE ( [Product GMV], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 2e080f6e-01a1-5f20-9350-50acaf89bf52
+
+	measure 'GMV per Calendar Day' = DIVIDE ( [Product GMV], COUNTROWS ( 'Date' ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 97156fc6-105b-5a5e-82c2-9d45fb3ecd3b
+
+	measure 'Item GMV' = SUM ( items[price] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 383587b1-1ae4-5303-ab9f-31cb17ebedf8
+
+	measure 'Item GMV Jan-Aug 2017' = CALCULATE ( [Item GMV], DATESBETWEEN ( 'Date'[Date], DATE ( 2017, 1, 1 ), DATE ( 2017, 8, 31 ) ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 2ca8574a-7f09-5c6a-861c-d2255711153e
+
+	measure 'Item GMV Jan-Aug 2018' = CALCULATE ( [Item GMV], DATESBETWEEN ( 'Date'[Date], DATE ( 2018, 1, 1 ), DATE ( 2018, 8, 31 ) ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3f2bc442-9e8b-53be-933e-7118f89a6333
+
+	measure 'GMV Added (BRL)' = [Item GMV Jan-Aug 2018] - [Item GMV Jan-Aug 2017]
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 47ceaab9-50c9-5da8-ac92-12f2e0b5e2eb
+
+	measure 'GMV Growth %' = DIVIDE ( [GMV Added (BRL)], [Item GMV Jan-Aug 2017] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 8dc3f2a8-ca3a-5cc7-8781-ba9a93fe8800
+
+	measure 'Share of All Growth' = DIVIDE ( [GMV Added (BRL)], CALCULATE ( [GMV Added (BRL)], ALL ( items[category] ) ) )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: b817d96c-03af-5e43-bb79-c908edf0c9d7
+
+	measure 'Delivered Orders' = CALCULATE ( [Orders], orders[is_delivered] = 1 )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: f4a2496d-e1d8-5db0-9f4b-4550ac549db0
+
+	measure 'Late Orders' = CALCULATE ( [Orders], orders[is_late] = 1 )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 7ae4d820-af84-5e29-bdaf-7ef594017918
+
+	measure '% Late' = DIVIDE ( [Late Orders], [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Delivery
+		lineageTag: 4f9af7a2-4caf-5a5c-878d-2e57ee3d9a8c
+
+	measure 'Median Delivery Days' = CALCULATE ( MEDIAN ( orders[delivery_days] ), orders[is_delivered] = 1 )
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: 806bd44f-91d1-5988-9303-6a338cde0aba
+
+	measure 'Avg Promised Days' = CALCULATE ( AVERAGE ( orders[promised_days] ), orders[is_delivered] = 1 )
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: 0ff15cb7-5d2a-5566-b1a7-415abf6eb7f0
+
+	measure 'Avg Review' = AVERAGE ( orders[review_score] )
+		formatString: 0.00
+		displayFolder: Reviews
+		lineageTag: 41d394ed-dee4-5437-abb1-e7d3ab6fc1e2
+
+	measure '% Negative Reviews' =
+			DIVIDE (
+			    CALCULATE ( [Orders], orders[is_negative_review] = 1 ),
+			    CALCULATE ( [Orders], NOT ISBLANK ( orders[review_score] ) )
+			)
+		formatString: 0.0%
+		displayFolder: Reviews
+		lineageTag: 59ba0396-6d53-5c5c-b48d-cbc94f9efb28
+
+	measure 'RFM Customers' = COUNTROWS ( customer_rfm )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 532d8c0a-2b8d-5dbc-9c9e-3725daa35322
+
+	measure '% Repeat Customers' = DIVIDE ( COUNTROWS ( FILTER ( customer_rfm, customer_rfm[orders] >= 2 ) ), COUNTROWS ( customer_rfm ) )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: ba57bba7-adb7-5e0f-b016-5d46bcae12b7
+
+	measure 'Share of Customers' = DIVIDE ( COUNTROWS ( customer_rfm ), CALCULATE ( COUNTROWS ( customer_rfm ), ALL ( customer_rfm[segment] ) ) )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 4cf4e932-6813-548e-817b-33488d56ca21
+
+	measure 'Share of Customer GMV' = DIVIDE ( SUM ( customer_rfm[monetary] ), CALCULATE ( SUM ( customer_rfm[monetary] ), ALL ( customer_rfm[segment] ) ) )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: f412e199-fe56-5a8d-9470-91548a37dc3d
+
+	measure 'Retention %' =
+			VAR k = MAX ( cohort_retention[month_k] )
+			RETURN
+			    IF (
+			        k >= 1 && k <= 12,
+			        DIVIDE ( SUM ( cohort_retention[active_customers] ), SUM ( cohort_retention[cohort_customers] ) )
+			    )
+		formatString: 0.00%
+		displayFolder: Customers
+		lineageTag: b770d131-6f6b-5d28-a385-0308fabd0598
+
+	measure 'Seller Count' = COUNTROWS ( seller_scorecard )
+		formatString: #,0
+		displayFolder: Sellers
+		lineageTag: 6f4bcaac-2827-5256-a8e4-c5fae2dc4d27
+
+	measure 'Share of Seller GMV' = DIVIDE ( SUM ( seller_scorecard[gmv] ), CALCULATE ( SUM ( seller_scorecard[gmv] ), ALL ( seller_scorecard ) ) )
+		formatString: 0.0%
+		displayFolder: Sellers
+		lineageTag: 5507d9cd-8395-55a8-911b-f6c0552d1b17
+
+	measure 'Share of Late Orders' = DIVIDE ( SUM ( seller_scorecard[late_orders] ), CALCULATE ( SUM ( seller_scorecard[late_orders] ), ALL ( seller_scorecard ) ) )
+		formatString: 0.0%
+		displayFolder: Sellers
+		lineageTag: 8e5462f8-2735-5163-aa49-1aa955c80810
+
+	measure 'Share of Negative Reviews' = DIVIDE ( SUM ( seller_scorecard[negative_orders] ), CALCULATE ( SUM ( seller_scorecard[negative_orders] ), ALL ( seller_scorecard ) ) )
+		formatString: 0.0%
+		displayFolder: Sellers
+		lineageTag: 49bc37c9-576b-5f80-90b9-243bc433d29c
+
+	measure 'Item Freight' = SUM ( items[freight_charged] )
+		formatString: #,0
+		displayFolder: Freight
+		lineageTag: 5c11e454-0e21-53a4-80f3-962259b68864
+
+	measure 'Item Freight % of GMV' = DIVIDE ( [Item Freight], [Item GMV] )
+		formatString: 0.0%
+		displayFolder: Freight
+		lineageTag: c020d579-f1f2-533f-b6de-7fabf41e16e7
+
+	measure 'Items Freight Over Price' = CALCULATE ( COUNTROWS ( items ), items[freight_over_price] = 1 )
+		formatString: #,0
+		displayFolder: Freight
+		lineageTag: 6a5acf8c-9a5c-5a54-80cf-1ad965dadeeb
+
+	measure 'Negative Reviews' = COUNTROWS ( negative_reviews )
+		formatString: #,0
+		displayFolder: Complaints
+		lineageTag: eaf032b8-a451-5d3b-872b-f6e1e2172df1
+
+	measure '% Negative Reviews With Text' = DIVIDE ( CALCULATE ( COUNTROWS ( negative_reviews ), negative_reviews[has_text] = 1 ), COUNTROWS ( negative_reviews ) )
+		formatString: 0.0%
+		displayFolder: Complaints
+		lineageTag: 5a44425b-8f60-538e-b9d0-814e78b05f8c
+
+	measure 'Reviews With Category' = DISTINCTCOUNT ( review_complaints[review_id] )
+		formatString: #,0
+		displayFolder: Complaints
+		lineageTag: d714ac7b-dc32-505a-bb37-c9d3d619e91e
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 020f892b-d0a3-5bb6-992b-ca6cf76e4221
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_unique_id
+		dataType: string
+		isHidden
+		lineageTag: d5af323c-a0b5-5c03-95fe-4334cc83257f
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_state
+		dataType: string
+		lineageTag: 72478edd-1450-53a7-b5a7-cb5cbf6193d8
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = User
+
+	column order_status
+		dataType: string
+		lineageTag: 06f56f00-5705-5f5e-b365-c84908f7164f
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = User
+
+	column purchased_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 28751b5d-f3a6-5837-940a-ec522d921cf2
+		summarizeBy: none
+		sourceColumn: purchased_at
+
+		annotation SummarizationSetBy = User
+
+	column purchase_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: b830dffd-8067-5323-b651-24673fe12aa6
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation SummarizationSetBy = User
+
+	column purchase_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: b093e2aa-2f01-584d-8e88-5f9389c45db5
+		summarizeBy: none
+		sourceColumn: purchase_hour
+
+		annotation SummarizationSetBy = User
+
+	column product_gmv
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 566b14b6-9aa9-5fc0-bc17-f499fd17af54
+		summarizeBy: none
+		sourceColumn: product_gmv
+
+		annotation SummarizationSetBy = User
+
+	column freight_charged
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5fccf062-a322-5324-a695-2b2b4e756bb7
+		summarizeBy: none
+		sourceColumn: freight_charged
+
+		annotation SummarizationSetBy = User
+
+	column items
+		dataType: int64
+		formatString: 0
+		lineageTag: 013923b6-b655-5b49-8d86-04e85ac444ab
+		summarizeBy: none
+		sourceColumn: items
+
+		annotation SummarizationSetBy = User
+
+	column sellers
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b47fc60-0d8d-56ef-aa80-be5469b83092
+		summarizeBy: none
+		sourceColumn: sellers
+
+		annotation SummarizationSetBy = User
+
+	column is_multi_seller
+		dataType: int64
+		formatString: 0
+		lineageTag: 373a92cf-db17-5f36-9583-8cf1bfdd35c5
+		summarizeBy: none
+		sourceColumn: is_multi_seller
+
+		annotation SummarizationSetBy = User
+
+	column main_category
+		dataType: string
+		lineageTag: be212068-1b38-560f-9b9b-bd3d3ac6108b
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = User
+
+	column is_delivered
+		dataType: int64
+		formatString: 0
+		lineageTag: 4078446c-dc9e-558b-9d0d-ea044dee958a
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = User
+
+	column delivery_days
+		dataType: double
+		formatString: 0.0
+		lineageTag: d02caac3-7ab4-5035-9895-ac0004397231
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = User
+
+	column promised_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 796d040c-e6d8-5324-a8cd-7538561f4945
+		summarizeBy: none
+		sourceColumn: promised_days
+
+		annotation SummarizationSetBy = User
+
+	column days_vs_estimate
+		dataType: int64
+		formatString: 0
+		lineageTag: fb7e0614-3b50-5975-97a3-cb163dea9129
+		summarizeBy: none
+		sourceColumn: days_vs_estimate
+
+		annotation SummarizationSetBy = User
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		lineageTag: f65e018e-8446-5ba8-ba3b-9c2538f444e2
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = User
+
+	column seller_missed_deadline
+		dataType: int64
+		formatString: 0
+		lineageTag: ccb0ea1c-10f7-5119-b9d4-cc5be60678e1
+		summarizeBy: none
+		sourceColumn: seller_missed_deadline
+
+		annotation SummarizationSetBy = User
+
+	column review_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1e5e1d42-424e-5467-b737-3a425b9f109c
+		summarizeBy: none
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = User
+
+	column is_negative_review
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee529d4-0a5b-5c37-934b-73e98fc78b94
+		summarizeBy: none
+		sourceColumn: is_negative_review
+
+		annotation SummarizationSetBy = User
+
+	column installments
+		dataType: int64
+		formatString: 0
+		lineageTag: fd4a8d98-1e81-54c0-b96f-0060993e0382
+		summarizeBy: none
+		sourceColumn: installments
+
+		annotation SummarizationSetBy = User
+
+	column paid_by_card
+		dataType: int64
+		formatString: 0
+		lineageTag: 5965bb66-334b-5ee1-b049-8cabd26c3ee7
+		summarizeBy: none
+		sourceColumn: paid_by_card
+
+		annotation SummarizationSetBy = User
+
+	column is_first_order
+		dataType: int64
+		formatString: 0
+		lineageTag: e386effe-78f0-53f6-a84b-597aa3ea9454
+		summarizeBy: none
+		sourceColumn: is_first_order
+
+		annotation SummarizationSetBy = User
+
+	column customer_order_no
+		dataType: int64
+		formatString: 0
+		lineageTag: ccf7fd92-4c8d-5da9-88b8-fcb3e9f2b2af
+		summarizeBy: none
+		sourceColumn: customer_order_no
+
+		annotation SummarizationSetBy = User
+
+	column cohort_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: e84fea9a-3210-541a-9f8d-8885e20ca337
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = User
+
+	column 'Delay Bucket' =
+			SWITCH ( TRUE (),
+			    orders[is_delivered] = 0, "9. Never delivered",
+			    orders[days_vs_estimate] <= -8, "1. 8+ days early",
+			    orders[days_vs_estimate] <= -1, "2. 1-7 days early",
+			    orders[days_vs_estimate] = 0, "3. On the day",
+			    orders[days_vs_estimate] <= 3, "4. 1-3 days late",
+			    orders[days_vs_estimate] <= 7, "5. 4-7 days late",
+			    "6. 8+ days late" )
+		dataType: string
+		lineageTag: 2b5f2250-7dd0-578a-90fd-f4459fb8132b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Data = Source{[Schema="rpt",Item="fact_orders"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

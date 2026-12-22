@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p4_sellers_title",
+  "position": {
+    "x": 20,
+    "y": 6,
+    "z": 0,
+    "height": 84,
+    "width": 850,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "74 problem sellers: 7% of GMV but 15% of negative reviews",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#252423",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Tiers from the Phase 4 scorecard (sellers with 30+ orders are rated). A 2-seller order counts once per seller: own GMV, shared lateness and review.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

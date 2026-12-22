@@ -1,0 +1,80 @@
+table Date
+	lineageTag: 20134588-f146-55d0-9f8e-3dcf77cd758e
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 9389d0a6-951b-57ec-b750-f449e4e82330
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ed3a6b60-f475-5fe4-b29b-b1f1773266c7
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column MonthStart
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: d7dcbc16-b1c4-5296-94bb-0e36c940c970
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: 05a57401-a97e-5c84-8d8c-ad727447cc81
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthStart
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		dataType: string
+		lineageTag: 5a99aebe-c948-5ee1-8691-aac0f7aeaa3b
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: WeekdayNo
+
+		annotation SummarizationSetBy = User
+
+	column WeekdayNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad412c5b-1c00-5a99-9936-de3ffe75daba
+		summarizeBy: none
+		sourceColumn: WeekdayNo
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Start = #date(2017, 1, 1),
+				    Days = Duration.Days(#date(2018, 8, 31) - Start) + 1,
+				    Dates = List.Dates(Start, Days, #duration(1, 0, 0, 0)),
+				    T0 = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    T1 = Table.TransformColumnTypes(T0, {{"Date", type date}}),
+				    T2 = Table.AddColumn(T1, "Year", each Date.Year([Date]), Int64.Type),
+				    T3 = Table.AddColumn(T2, "MonthStart", each Date.StartOfMonth([Date]), type date),
+				    T4 = Table.AddColumn(T3, "Month", each Date.ToText([Date], [Format = "MMM yyyy", Culture = "en-US"]), type text),
+				    T5 = Table.AddColumn(T4, "Weekday", each Date.DayOfWeekName([Date], "en-US"), type text),
+				    T6 = Table.AddColumn(T5, "WeekdayNo", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type)
+				in
+				    T6
+
+	annotation PBI_ResultType = Table
+

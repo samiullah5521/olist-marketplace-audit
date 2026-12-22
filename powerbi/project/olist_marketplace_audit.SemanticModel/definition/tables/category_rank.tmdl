@@ -1,0 +1,65 @@
+table category_rank
+	lineageTag: 17077760-8bf4-5a13-bf62-a6bef6c9863e
+
+	column category
+		dataType: string
+		lineageTag: e9b0f8c7-3c55-5688-9234-af8a3ecac29f
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column category_gmv
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: d5336033-1154-57ae-9c2e-a30e21be2598
+		summarizeBy: none
+		sourceColumn: category_gmv
+
+		annotation SummarizationSetBy = User
+
+	column category_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d0e35a5-031a-54e9-a323-3728a038d01c
+		summarizeBy: none
+		sourceColumn: category_rank
+
+		annotation SummarizationSetBy = User
+
+	column 'Category Top 10'
+		dataType: string
+		lineageTag: 9869c269-2f6f-53db-aa09-abfb9c135443
+		summarizeBy: none
+		sourceColumn: Category Top 10
+		sortByColumn: label_order
+
+		annotation SummarizationSetBy = User
+
+	column label_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ceda224-52e6-52fd-a9a7-cbcbb7caf2f0
+		summarizeBy: none
+		sourceColumn: label_order
+
+		annotation SummarizationSetBy = User
+
+	partition category_rank = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Items = Source{[Schema="rpt",Item="fact_items"]}[Data],
+				    Grouped = Table.Group(Items, {"category"}, {{"category_gmv", each List.Sum([price]), type number}}),
+				    Sorted = Table.Sort(Grouped, {{"category_gmv", Order.Descending}}),
+				    Ranked = Table.AddIndexColumn(Sorted, "category_rank", 1, 1, Int64.Type),
+				    Label = Table.AddColumn(Ranked, "Category Top 10", each if [category_rank] <= 10 then [category] else "All other categories", type text),
+				    LabelOrder = Table.AddColumn(Label, "label_order", each if [category_rank] <= 10 then [category_rank] else 11, Int64.Type)
+				in
+				    LabelOrder
+
+	annotation PBI_ResultType = Table
+

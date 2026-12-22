@@ -1,0 +1,59 @@
+table cohort_retention
+	lineageTag: de55ae58-0595-5bb3-9fc8-6ea1c8c05d2d
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 6783114f-ee0b-5c4e-8bc3-36e412de125f
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = User
+
+	column month_k
+		dataType: int64
+		formatString: 0
+		lineageTag: a500664d-3783-52d0-b212-780f7e49a0c1
+		summarizeBy: none
+		sourceColumn: month_k
+
+		annotation SummarizationSetBy = User
+
+	column cohort_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 60e0f094-5ebf-56e7-af49-9ee55017dd9b
+		summarizeBy: none
+		sourceColumn: cohort_customers
+
+		annotation SummarizationSetBy = User
+
+	column active_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0e77be08-8b2c-5a9c-b375-0e30070ad997
+		summarizeBy: none
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = User
+
+	column pct_active
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7f9c293a-7bbc-5288-8f25-034fee2642d0
+		summarizeBy: none
+		sourceColumn: pct_active
+
+		annotation SummarizationSetBy = User
+
+	partition cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Data = Source{[Schema="rpt",Item="fact_cohort_retention"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

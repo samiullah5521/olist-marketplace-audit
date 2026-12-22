@@ -1,0 +1,24 @@
+relationship 12d7dada-f0a2-5950-9d32-96487ea668b3
+	fromColumn: orders.purchase_date
+	toColumn: Date.Date
+
+relationship 7bb1ab42-9360-5bd3-8052-bcc5a97bf6bc
+	fromColumn: items.order_id
+	toColumn: orders.order_id
+
+relationship 3511accb-636f-5316-bb57-867d74aa21e4
+	fromColumn: items.category
+	toColumn: category_rank.category
+
+relationship c10f48ab-2a9d-51c3-bb4f-ef28e9e7e7a6
+	fromColumn: orders.customer_unique_id
+	toColumn: customer_rfm.customer_unique_id
+
+relationship dbbffa16-0f61-5f9b-910d-287742214c92
+	fromColumn: negative_reviews.order_id
+	toColumn: orders.order_id
+
+relationship a6c5c9af-f28c-5c3c-a55b-37b8d596dc52
+	fromColumn: review_complaints.review_id
+	toColumn: negative_reviews.review_id
+

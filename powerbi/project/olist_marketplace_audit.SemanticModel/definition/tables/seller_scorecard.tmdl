@@ -1,0 +1,110 @@
+table seller_scorecard
+	lineageTag: 71f7ee0e-c461-531e-bbd9-0b0d8a565eb4
+
+	column seller_id
+		dataType: string
+		lineageTag: dd5dd164-a323-5cf5-b7a5-c1302c23bbae
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = User
+
+	column seller_state
+		dataType: string
+		lineageTag: 5a576f0f-11e4-5069-93cf-557b736ff3f9
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = User
+
+	column orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: cc33bd7b-8d3f-5350-a3d5-a041a5b48ba5
+		summarizeBy: none
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = User
+
+	column gmv
+		dataType: double
+		formatString: #,0
+		lineageTag: 2860ed14-9551-508c-bda4-7e3c37c7d4d6
+		summarizeBy: none
+		sourceColumn: gmv
+
+		annotation SummarizationSetBy = User
+
+	column late_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 11c72bb6-ff62-55a6-a122-54d678f1b85b
+		summarizeBy: none
+		sourceColumn: late_orders
+
+		annotation SummarizationSetBy = User
+
+	column pct_late
+		dataType: double
+		formatString: 0.0\%
+		lineageTag: 39fdffc0-74bd-5625-b484-708214bf5185
+		summarizeBy: none
+		sourceColumn: pct_late
+
+		annotation SummarizationSetBy = User
+
+	column pct_missed_deadline
+		dataType: double
+		formatString: 0.0\%
+		lineageTag: ab07877c-5c6e-574f-9bee-f3abfc32948e
+		summarizeBy: none
+		sourceColumn: pct_missed_deadline
+
+		annotation SummarizationSetBy = User
+
+	column avg_review
+		dataType: double
+		formatString: 0.00
+		lineageTag: 407d8bc7-9e72-533e-8496-d043fa9d3c60
+		summarizeBy: none
+		sourceColumn: avg_review
+
+		annotation SummarizationSetBy = User
+
+	column negative_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 20aa2a0c-75f1-5403-99d7-b1bf3950beab
+		summarizeBy: none
+		sourceColumn: negative_orders
+
+		annotation SummarizationSetBy = User
+
+	column pct_negative
+		dataType: double
+		formatString: 0.0\%
+		lineageTag: c619f654-015d-5347-a045-dc71ea1ef0d9
+		summarizeBy: none
+		sourceColumn: pct_negative
+
+		annotation SummarizationSetBy = User
+
+	column tier
+		dataType: string
+		lineageTag: 50143d8c-e0c1-56f2-9858-63a7e440a82e
+		summarizeBy: none
+		sourceColumn: tier
+
+		annotation SummarizationSetBy = User
+
+	partition seller_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Data = Source{[Schema="rpt",Item="dim_seller_scorecard"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

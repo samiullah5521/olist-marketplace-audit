@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "olist_marketplace_audit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bf89b457-65ad-4385-96e9-c91cbd3fdabd"
+  }
+}

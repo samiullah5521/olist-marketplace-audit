@@ -1,0 +1,31 @@
+table review_complaints
+	lineageTag: 22f4d0bc-d8ac-549b-8659-1163671f2b83
+
+	column review_id
+		dataType: string
+		isHidden
+		lineageTag: 01a6cefc-9c66-59c8-8aec-5fdca42f52d4
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: 9dcd98c2-7e99-5edf-8ab9-c63fb92ecd45
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	partition review_complaints = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Data = Source{[Schema="rpt",Item="review_complaints"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,120 @@
+table items
+	lineageTag: 665df07d-53f6-5706-9b56-ef579bc0a03c
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 33009bfb-adc9-5436-85ff-51c1ee027235
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column order_item_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 523143bf-ff97-53ae-b5f0-457c39ecb267
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = User
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: a4124f90-0280-5577-8f99-9abfca1678cd
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: e19949a4-980c-5159-a32a-92fb625e530e
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = User
+
+	column category
+		dataType: string
+		lineageTag: 0404a28e-4bdc-5b36-829d-7fba4821dbb2
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = User
+
+	column price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9598bf66-ecd1-5e45-af19-d643ea665765
+		summarizeBy: none
+		sourceColumn: price
+
+		annotation SummarizationSetBy = User
+
+	column freight_charged
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c8d9a9d1-7e4e-572c-b5b2-9d4e03a88639
+		summarizeBy: none
+		sourceColumn: freight_charged
+
+		annotation SummarizationSetBy = User
+
+	column freight_over_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b13d488-09e1-5435-9293-84a3580f193d
+		summarizeBy: none
+		sourceColumn: freight_over_price
+
+		annotation SummarizationSetBy = User
+
+	column weight_kg
+		dataType: double
+		formatString: 0.000
+		lineageTag: b9862d1a-a621-5f3f-9491-67bb44d5cd2d
+		summarizeBy: none
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = User
+
+	column seller_state
+		dataType: string
+		lineageTag: d9a7b377-4beb-5d9b-a85e-7fb2f4f61f39
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = User
+
+	column customer_state
+		dataType: string
+		lineageTag: 24c8395e-1f00-53ad-8710-7278573dd8e7
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = User
+
+	column is_same_state
+		dataType: int64
+		formatString: 0
+		lineageTag: aeb5c128-e0a0-55f6-87d4-627c109f34a9
+		summarizeBy: none
+		sourceColumn: is_same_state
+
+		annotation SummarizationSetBy = User
+
+	partition items = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Data = Source{[Schema="rpt",Item="fact_items"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

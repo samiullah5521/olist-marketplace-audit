@@ -1,0 +1,59 @@
+table negative_reviews
+	lineageTag: 7cf09d5d-7676-50a1-a054-3c98bbed6c99
+
+	column review_id
+		dataType: string
+		isHidden
+		lineageTag: 340fc8fb-cc4a-568a-a5d4-0a760102fa16
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = User
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: e90353e2-1eb1-579a-9b6d-c5d664ae9d05
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = User
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a212ef1-ac31-566c-8ef9-b1b6fbf20936
+		summarizeBy: none
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = User
+
+	column review_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d434d2f7-9b45-55ce-b914-0188e5771260
+		summarizeBy: none
+		sourceColumn: review_date
+
+		annotation SummarizationSetBy = User
+
+	column has_text
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b89df1a-f8bd-57a4-ac9d-5dfd4b17ed5f
+		summarizeBy: none
+		sourceColumn: has_text
+
+		annotation SummarizationSetBy = User
+
+	partition negative_reviews = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-JKLQEVCC\SQLEXPRESS", "Automated E-Commerce Executive & Margin Command Center"),
+				    Data = Source{[Schema="rpt",Item="fact_negative_reviews"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+
