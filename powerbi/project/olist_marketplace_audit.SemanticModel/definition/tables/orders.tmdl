@@ -191,6 +191,11 @@ table orders
 		displayFolder: Complaints
 		lineageTag: d714ac7b-dc32-505a-bb37-c9d3d619e91e
 
+	measure '% Back Another Day' = DIVIDE ( COUNTROWS ( FILTER ( customer_rfm, INT ( customer_rfm[last_purchase] ) > INT ( customer_rfm[first_purchase] ) ) ), COUNTROWS ( customer_rfm ) )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 56cb10d5-2755-5ff2-a2f8-fc1fc43ab1c3
+
 	column order_id
 		dataType: string
 		isHidden

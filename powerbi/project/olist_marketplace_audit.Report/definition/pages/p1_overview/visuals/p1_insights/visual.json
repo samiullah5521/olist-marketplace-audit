@@ -53,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "3. 97% of customers bought once; month-1 retention 0.48%, not improving.",
+                    "value": "3. 96% of the extra orders were first orders; 97% of customers bought once, and retention is not improving.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#252423"

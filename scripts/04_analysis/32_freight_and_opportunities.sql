@@ -5,6 +5,7 @@
             money opportunities, and what can't the data say?)
  Purpose  :   P. Checks (totals vs Phase 3).
               A. Freight vs product price per item (incl. freight > price).
+              A2. Average freight by price band (is freight a flat fee?).
               B. Freight share of the order vs review score; repeated on
                  ON-TIME orders only, so late delivery doesn't explain it.
               C. Categories: freight % of GMV, freight > price, weight.
@@ -102,6 +103,21 @@ GROUP BY CASE WHEN freight = 0                 THEN '0. free'
               WHEN freight <= 1.00 * price     THEN '4. 50-100%'
               ELSE                                  '5. MORE than the price' END
 ORDER BY freight_vs_price;
+
+
+-- A2. Average freight by PRICE band. Use this, not A, to judge whether freight is
+--     flat: A groups by freight / price, so its averages mix the two.
+SELECT
+    CASE WHEN price < 25 THEN '1. under 25' WHEN price < 50 THEN '2. 25-49' WHEN price < 100 THEN '3. 50-99'
+         WHEN price < 200 THEN '4. 100-199' WHEN price < 500 THEN '5. 200-499' ELSE '6. 500+' END   AS price_band,
+    COUNT(*)                                                                    AS items,
+    CAST(AVG(price) AS DECIMAL(10,2))                                           AS avg_price,
+    CAST(AVG(freight) AS DECIMAL(10,2))                                         AS avg_freight,
+    CAST(100.0 * SUM(freight) / SUM(price) AS DECIMAL(5,1))                     AS freight_pct_of_price
+FROM #It
+GROUP BY CASE WHEN price < 25 THEN '1. under 25' WHEN price < 50 THEN '2. 25-49' WHEN price < 100 THEN '3. 50-99'
+         WHEN price < 200 THEN '4. 100-199' WHEN price < 500 THEN '5. 200-499' ELSE '6. 500+' END
+ORDER BY price_band;
 
 
 -- B. Freight share of the order vs review score

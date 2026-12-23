@@ -19,7 +19,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Growth depends on new customers. Winning a 2nd order in 30-60 days and reactivating 14k lost big spenders are the cheapest levers.",
+                    "value": "Growth depends on new customers: 96% of the extra orders in 2018 were first orders.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#252423"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "To test: a 2nd-order offer in the first 30-60 days, and a win-back campaign for 14k lost big spenders.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#252423"

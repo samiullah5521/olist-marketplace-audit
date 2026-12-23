@@ -150,6 +150,9 @@ MEASURES = [
     ("% Repeat Customers",
      "DIVIDE ( COUNTROWS ( FILTER ( customer_rfm, customer_rfm[orders] >= 2 ) ), COUNTROWS ( customer_rfm ) )",
      PCT, "Customers"),
+    ("% Back Another Day",
+     "DIVIDE ( COUNTROWS ( FILTER ( customer_rfm, INT ( customer_rfm[last_purchase] ) > INT ( customer_rfm[first_purchase] ) ) ), COUNTROWS ( customer_rfm ) )",
+     PCT, "Customers"),
     ("Share of Customers",
      "DIVIDE ( COUNTROWS ( customer_rfm ), CALCULATE ( COUNTROWS ( customer_rfm ), ALL ( customer_rfm[segment] ) ) )",
      PCT, "Customers"),
@@ -462,7 +465,7 @@ def build_report():
         ("Key findings", 12, True, "#252423"),
         ("1. Sales +138% (Jan-Aug 2018 vs 2017); average order flat (+0.4%).", 9, False, "#252423"),
         ("2. Late + undelivered = 8% of orders but 39% of negative reviews.", 9, False, "#252423"),
-        ("3. 97% of customers bought once; month-1 retention 0.48%, not improving.", 9, False, "#252423"),
+        ("3. 96% of the extra orders were first orders; 97% of customers bought once, and retention is not improving.", 9, False, "#252423"),
         ("4. Freight charged = 16.6% of GMV; a third of what customers pay on orders under R$ 50.", 9, False, "#252423"),
     ])
     pages.append(p)
@@ -497,7 +500,7 @@ def build_report():
         p.card(f"p3_card{i}", 20 + i * 310, 92, m, w=300)
     p.add("p3_bucket", "clusteredColumnChart", 20, 205, 610, 250,
           roles={"Category": [column("orders", "Delay Bucket")], "Y": [measure("% Negative Reviews")]},
-          title="% negative reviews by delivery timing: 1-3 days late already triples it",
+          title="% negative reviews by delivery timing: 32% at 1-3 days late, vs 9% on time",
           sort=(column("orders", "Delay Bucket"), "Ascending"), objects=LABELS)
     p.add("p3_month", "lineChart", 650, 205, 610, 250,
           roles={"Category": [column("Date", "Month")], "Y": [measure("% Late")]},
@@ -505,7 +508,7 @@ def build_report():
           sort=(column("Date", "Month"), "Ascending"))
     p.add("p3_state", "clusteredColumnChart", 20, 465, 1240, 245,
           roles={"Category": [column("orders", "customer_state")], "Y": [measure("% Late")]},
-          title="% late by customer state: North-East and RJ are worst",
+          title="% late by customer state: six North-East states and RJ are above 12% (RR has only 40 orders)",
           sort=(measure("% Late"), "Descending"), objects=LABELS)
     pages.append(p)
 
@@ -532,16 +535,17 @@ def build_report():
     # 5. Customers
     p = Page("p5_customers", "5. Customers",
              "97% of customers buy once, and retention is not improving",
-             "Customer = customer_unique_id. Repeat = an order on a later day. Retention = % of a first-purchase month's customers who order again k months later.")
-    p.card("p5_card0", 20, 92, "RFM Customers", w=142, label_size=8)
-    p.card("p5_card1", 168, 92, "% Repeat Customers", w=142, label_size=8)
+             "Repeat = 2+ orders (same-day orders included). Back another day and Retention count only orders on a later day than the first. Customer = customer_unique_id.")
+    p.card("p5_card0", 20, 92, "% Repeat Customers", w=142, label_size=8)
+    p.card("p5_card1", 168, 92, "% Back Another Day", w=142, label_size=8)
     p.add("p5_seg", "clusteredColumnChart", 330, 92, 930, 250,
           roles={"Category": [column("customer_rfm", "segment")],
                  "Y": [measure("Share of Customers"), measure("Share of Customer GMV")]},
           title="RFM segments: share of customers vs share of GMV (lost big spenders = 29% of GMV)",
           sort=(column("customer_rfm", "segment"), "Ascending"), objects=LABELS)
     p.text("p5_note", 20, 200, 290, 142, [
-        ("Growth depends on new customers. Winning a 2nd order in 30-60 days and reactivating 14k lost big spenders are the cheapest levers.", 9, False, "#252423"),
+        ("Growth depends on new customers: 96% of the extra orders in 2018 were first orders.", 9, False, "#252423"),
+        ("To test: a 2nd-order offer in the first 30-60 days, and a win-back campaign for 14k lost big spenders.", 9, False, "#252423"),
     ])
     p.add("p5_cohort", "pivotTable", 20, 352, 1240, 358,
           roles={"Rows": [column("cohort_retention", "cohort_month")],
@@ -555,8 +559,8 @@ def build_report():
 
     # 6. Complaints and freight
     p = Page("p6_complaints", "6. Complaints & freight",
-             "Non-delivery and missing items lead complaints; freight adds 16.6% to sales",
-             "Complaint categories: keyword rules on review text (a review can have several). Freight = charged to customers, not carrier cost, so no profit is shown.")
+             "Non-delivery and missing items lead complaints; freight charged = 16.6% of GMV",
+             "Reviews: all negative reviews 2016-2018, incl. canceled orders (keyword rules; a review can have several). Freight = charged to customers, not cost.")
     p.slicers()
     for i, m in enumerate(["Negative Reviews", "% Negative Reviews With Text", "Items Freight Over Price",
                            "Freight % of GMV"]):

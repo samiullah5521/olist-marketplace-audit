@@ -23,11 +23,11 @@
                       "Entity": "orders"
                     }
                   },
-                  "Property": "% Repeat Customers"
+                  "Property": "% Back Another Day"
                 }
               },
-              "queryRef": "orders.% Repeat Customers",
-              "nativeQueryRef": "% Repeat Customers"
+              "queryRef": "orders.% Back Another Day",
+              "nativeQueryRef": "% Back Another Day"
             }
           ]
         }

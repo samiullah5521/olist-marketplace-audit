@@ -80,8 +80,8 @@ The Non-delivery reviews cover 3,170 review–order pairs. The order data shows 
 - **The 1,000 pairs marked delivered *before* the customer said "not received" need attention.** Some comments say tracking shows "delivered" but nothing arrived. This could mean false delivery scans, a delivery to the wrong address, or a partial delivery. It is a hypothesis to test in Phase 4 (Delivery).
 
 ### Finding 4: Product and seller problems are the second block
-- Missing items (13.1%), quality and damage (8.1%), wrong product (4.2%), authenticity (1.1%) and misleading descriptions (0.7%) are caused by the **seller or the packing**, not by the carrier.
-- Damage words ("quebrada", "amassado", "rasgado") point to packaging.
+- Missing items (13.1%), quality and damage (8.1%), wrong product (4.2%), authenticity (1.1%) and misleading descriptions (0.7%) point first to the **seller or the packing**. Some damage or loss can also happen in transport, and Phase 4 found that part of the "missing items" are orders split into several parcels.
+- Damage words ("quebrada", "amassado", "rasgado") point to packaging or handling.
 
 ### Finding 5: Smaller issues that need a specific fix
 - **Last-mile failure (110):** the customer paid for home delivery but had to collect the parcel at the post office, sometimes after a false "nobody home" attempt. The fix is with the **carrier**.
@@ -92,7 +92,7 @@ The Non-delivery reviews cover 3,170 review–order pairs. The order data shows 
 
 | # | Problem | Recommendation | How to measure |
 |---|---|---|---|
-| 1 | Late deliveries drive most negative reviews | Make delivery estimates realistic per route, and warn customers before a parcel goes late | % of orders delivered after the estimate; negative-review rate on late orders |
+| 1 | Late or missing deliveries are behind 41% of negative reviews with a comment | Make delivery estimates realistic per route, and warn customers before a parcel goes late | % of orders delivered after the estimate; negative-review rate on late orders |
 | 2 | Reviews written before the parcel arrives | Send the review request after the **confirmed** delivery, not at the estimated date | Share of Non-delivery reviews written before delivery (today 45%) |
 | 3 | "Delivered" orders the customer says never arrived | Audit carrier delivery confirmations; ask for proof of delivery on disputed orders | Disputed deliveries per carrier or region (Phase 4) |
 | 4 | Missing, wrong and damaged items | Seller scorecard on these complaint rates; packing and quantity checks for repeat offenders | Complaint rate per seller and product category |

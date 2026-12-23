@@ -99,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% late by customer state: North-East and RJ are worst'"
+                  "Value": "'% late by customer state: six North-East states and RJ are above 12% (RR has only 40 orders)'"
                 }
               }
             },

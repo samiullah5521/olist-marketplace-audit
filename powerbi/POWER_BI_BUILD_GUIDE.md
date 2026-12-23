@@ -91,6 +91,12 @@ Avg Review = AVERAGE ( orders[review_score] )
         COUNTROWS ( FILTER ( customer_rfm, customer_rfm[orders] >= 2 ) ),
         COUNTROWS ( customer_rfm )
     )
+-- 3.0% above counts same-day 2nd orders; this one needs a later day
+% Back Another Day =
+    DIVIDE (
+        COUNTROWS ( FILTER ( customer_rfm, INT ( customer_rfm[last_purchase] ) > INT ( customer_rfm[first_purchase] ) ) ),
+        COUNTROWS ( customer_rfm )
+    )
 Segment GMV = SUM ( customer_rfm[monetary] )
 
 -- Freight
@@ -104,7 +110,7 @@ Reviews With Category = DISTINCTCOUNT ( review_complaints[review_id] )
 Formats: GMV and freight as currency (R$, 0 decimals on cards). Percent measures as % with 1 decimal.
 
 ## Step 5: Pages
-Every page title says **the insight, not the metric** ("Late deliveries drive 39% of bad reviews", not "Late %"). Keep one slicer bar at the top of each page: **Month range** and **Customer state**.
+Every page title says **the insight, not the metric** ("Late and undelivered orders are 39% of bad reviews", not "Late %"). Keep one slicer bar at the top of each page: **Month range** and **Customer state**.
 
 ### Page 1: Executive overview, "Where does the money come from?"
 - **Cards:** Product GMV (13.45M), Orders (97.9k), Avg Order GMV, Customers, % Late, Avg Review.
@@ -143,7 +149,7 @@ SWITCH ( TRUE (),
 - **Card note:** "A 2-seller order counts once per seller (own GMV, shared lateness and review)."
 
 ### Page 5: Customers
-- **Cards:** Customers (94.7k), % Repeat Customers (3.0%).
+- **Cards:** % Repeat Customers (3.0%, same-day orders included), % Back Another Day (2.2%).
 - **Bar chart:** `Segment GMV` and customer count by `customer_rfm[segment]`.
 - **Matrix (heatmap):** rows `cohort_retention[cohort_month]`, columns `month_k` (filter to 0–12), values `SUM(pct_active)`. Conditional formatting: background color scale. Blank cells are months not yet in the data, not 0.
 
@@ -176,6 +182,7 @@ Clear all slicers, then compare:
 | Median Delivery Days | 10.2 | Phase 4 |
 | Customers | 94,707 | Phase 5 |
 | % Repeat Customers | 3.0% | Phase 5 |
+| % Back Another Day | 2.2% | Phase 5 |
 | Items Freight Over Price | 4,097 | Phase 7 |
 
 - **Note:** Phase 4 used delivered orders whose status is "delivered" (96,203). In `orders`, `is_delivered = 1` means "has a delivery date", which also includes 1 order with another status. So expect a tiny difference.

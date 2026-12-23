@@ -99,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% negative reviews by delivery timing: 1-3 days late already triples it'"
+                  "Value": "'% negative reviews by delivery timing: 32% at 1-3 days late, vs 9% on time'"
                 }
               }
             },

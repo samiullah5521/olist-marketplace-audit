@@ -10,7 +10,7 @@
 ## Key findings
 
 ### 1. Sales grew fast, from more customers and not bigger baskets
-- Jan–Aug 2018 against Jan–Aug 2017: **orders +137%, GMV +138%, average order +0.4%**.
+- Jan–Aug 2018 against Jan–Aug 2017: **orders +137%, GMV +138%, average order +0.4%**. **96% of the extra orders were first orders** by new customers.
 - GMV went from 120k BRL a month (Jan 2017) to about 1M BRL a month (spring 2018).
 - From June 2018, monthly GMV **flattened** (849k–878k against about 993k in Apr–May). This dataset is a sample, so the slowdown needs confirming with full data.
 
@@ -57,7 +57,7 @@
 
 | # | Insight | Recommendation |
 |---|---|---|
-| 1 | Growth came only from more orders | Grow the basket: bundles and "frequently bought together". **Updated after Phase 7:** a free-shipping threshold near the typical order (about 90 BRL) would cover almost half of all orders (freight charged on them = 9.7% of GMV). Test a high threshold (about 199 BRL) first |
+| 1 | Growth came from more orders, not bigger baskets | Grow the basket: bundles and "frequently bought together". **Updated after Phase 7:** a free-shipping threshold near the typical order (about 90 BRL) would cover almost half of all orders (freight charged on them = 9.7% of GMV). Test a high threshold (about 199 BRL) first |
 | 2 | Black Friday and the May 2018 gift peak create big spikes | Plan stock, seller and carrier capacity weeks before Black Friday; repeat and measure the May gift campaign (it did not appear in 2017, so check what drove it in 2018) |
 | 3 | health_beauty and watches_gifts added the most money; baby and stationery grew fastest from a small base | Protect and grow the two big contributors first; treat baby, stationery and telephony as growth bets; look into weak demand for cool_stuff and toys; check perfumery pricing (more items sold, but prices fell 26%) |
 | 4 | 63% of GMV is in 3 states | Protect delivery speed in SP, RJ and MG (most customers are there); test cheaper shipping for the North-East, where order values are higher |

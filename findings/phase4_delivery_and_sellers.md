@@ -25,22 +25,23 @@
 | 8+ days late | 1.7 | **about 80%** |
 | Never arrived | 1.8 | 75% |
 
-- Late and never-delivered orders are **8.3% of orders but 38.8% of all negative reviews.**
+- On time overall, 9.2% of reviews are negative. So 1–3 days late goes with **about 3x more** bad reviews.
+- Late and never-delivered orders are **8.2% of reviewed orders but 38.8% of all negative reviews.**
 - Even among on-time orders, **faster is better**: under 3 days scores 4.48 (6.7% negative), 21+ days scores 3.92 (15.4% negative).
 - Phase 2 found the same from the text side: Non-delivery is the biggest complaint category.
 
-### 3. Most of the time is spent with the carrier, and the carrier causes most late orders
+### 3. Most of the time is spent with the carrier, and most late orders were handed over on time
 - Median stages: approval **0.3 hours** → seller hands over to carrier **1.8 days** → carrier delivers **7.1 days**.
 - Sellers missed their hand-over deadline on **8.9% of orders**. Those orders are late **21%** of the time, against 5% when the seller was on time.
-- Even so, **72% of late orders had the seller on time**. Most lateness happens after the hand-over, in transport.
+- Even so, **72% of late orders had the seller on time**. Most lateness appears after the hand-over: in transport, or because the promise was too short for the route. The data can't separate the two.
 
 ### 4. Lateness had bad months: Nov 2017 and Feb–Mar 2018
 - % late: **Nov 2017 12.4%** (Black Friday rush), **Feb 2018 14.1%, Mar 2018 19.0%**, against about 3–5% in normal months.
 - Reviews dropped in the same months (3.81–3.99, against about 4.2–4.3).
 - The data does not say **why** Feb–Mar 2018 was bad. Ask the carriers.
 
-### 5. The North-East is the weak region. SP is fast and happy
-- **Most often late:** AL 21.5%, MA 17.5%, SE 15.4%, PI 13.9%, CE 13.8%, BA 12.2%. These states also have the lowest reviews (about 3.8–3.9).
+### 5. Several North-East states are weak. SP is fast and happy
+- **Most often late:** AL 21.5%, MA 17.5%, SE 15.4%, PI 13.9%, CE 13.8%, BA 12.2%. These states also have the lowest reviews (about 3.8–3.9). PE, PB and RN are closer to average (9–10%).
 - **RJ is a surprise:** close to SP, yet 12.1% late with a 3.97 review. It is the #2 market, so this matters a lot.
 - **SP:** 8.7 days on average, 4.5% late, review 4.25.
 - Far North states (AM, AP, RO, AC) are rarely "late" only because their promise is about 40–47 days. They are slow, not reliable.
@@ -64,12 +65,12 @@
 
 - **How to read this table:** it counts **order-seller pairs** (97,541), not orders (96,203). An order from 2 sellers is **one customer order**. Each seller gets only its own items' sales, but **both** get the order's lateness and review, because the data doesn't say which seller caused the problem.
 - **Check:** recounted with single-seller orders only (every order counted once), the shares hardly change. Problem sellers: 6.7% of sales, 13.7% of late orders, 15.1% of negative reviews. The conclusion holds.
-- **Problem sellers bring twice as many bad reviews as their share of sales.**
+- **Problem sellers bring twice as many bad reviews as their share of sales** (14.7% against 6.8%), and also about twice their share of orders (7.7%). The tier rule uses lateness and reviews, so some of this gap is built in: read it as the *size* of the problem, not as a discovery.
 - The worst sellers miss their hand-over deadline on **30–55%** of orders, and up to 60% of their reviews are negative.
 - **One big seller to fix first:** seller `7c67e144` (SP) has 1.4% of all sales, misses the deadline on 30% of orders, and gets 25% negative reviews.
-- Late orders are **not** concentrated in a few sellers. The 50 sellers with the most late orders have 38% of late orders, close to their 32% share of orders. So lateness is mostly a **carrier and route problem**, not a few bad sellers.
+- Late orders are **not** concentrated in a few sellers. The 50 sellers with the most late orders have 38% of late orders, close to their 32% share of orders. So lateness looks mostly like a **carrier and route problem**, not a few bad sellers.
 
-### 8. Orders from 2+ sellers get 4x more bad reviews, because they arrive in pieces
+### 8. Orders from 2+ sellers get 4x more bad reviews, most likely because they arrive in pieces
 - Only **1,272 orders (1.3%)** have items from 2+ sellers. They are almost never "late" (1.0%), yet **47% get a negative review**, against 12% for single-seller orders.
 - In those negative reviews, **47.5%** of the texts mention a missing part ("only received half", "the order was split into delivery 01, 02 and 03"), against **17.4%** for single-seller orders.
 - Each seller ships separately, so the customer gets one parcel and reviews before the rest arrives. This explains part of Phase 2's "Missing Items" complaints (rough keyword check, not the Phase 2 classifier).
@@ -78,7 +79,7 @@
 
 | # | Insight | Recommendation |
 |---|---|---|
-| 1 | Even 1–3 days late triples negative reviews | Treat "late" as an alert: message the customer before the promised date passes, with a new date or a small voucher |
+| 1 | Even 1–3 days late goes with 3x more negative reviews | Treat "late" as an alert: message the customer before the promised date passes, with a new date or a small voucher |
 | 2 | 72% of late orders happen after the seller hands over | Review carrier performance by route; move volume away from carriers or routes with the most late orders (North-East, RJ) |
 | 3 | Promises are about 14 days longer than real delivery | Test shorter, more accurate promised dates in fast regions (SP, MG, PR). A shorter promise can win sales, but keep a buffer, because late orders cost so much |
 | 4 | Sellers who miss the hand-over deadline are late 4x more | Warn sellers before the shipping limit; use late-hand-over rate in seller ranking and fees |

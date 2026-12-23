@@ -21,9 +21,9 @@
 | 3 | 187 | 0.2% | 0.5% |
 | 4+ | 48 | 0.05% | 0.2% |
 
-- Only **3% of customers ordered twice**, and they bring 5.6% of GMV.
-- **The real number is even lower.** For 833 of the 2,875 repeat customers, the 2nd order came **within 1 hour** of the 1st. That is most likely one shopping trip split into two orders, not a return visit. Counting only returns on **another day**, the repeat rate is about **2.1%**.
-- Olist's growth (Phase 3: orders +137%) comes almost entirely from **new customers**.
+- Only **3% of customers ordered twice or more**, and they bring 5.6% of GMV.
+- **The real number is even lower.** For 833 of the 2,875 repeat customers, the 2nd order came **within 1 hour** of the 1st. That is most likely one shopping trip split into two orders, not a return visit. Counting only returns on **another day**, the repeat rate is about **2.2%** (2,054 customers).
+- Olist's growth (Phase 3: orders +137%) comes almost entirely from **new customers**: 96% of the extra orders were first orders.
 
 ### 2. Because almost everyone buys once, RFM here is really "Recency × Money"
 Frequency is 1 for 97% of customers, so it can't be split into 5 groups. Segments were made with simple rules:
@@ -56,7 +56,7 @@ Customers whose first order was before March 2018 came back on another day **2.8
 | 5-star review | 3.15% |
 | **1–2 star review** | **2.23%** (about 30% lower) |
 
-- These gaps are too big to be chance (about 3,700 late and 8,000 negative first orders).
+- These gaps are unlikely to be chance (about 3,700 late and 8,000 negative first orders; late vs on time: z = 3.3).
 - **First-order value makes no difference** (2.65–2.94% at every price level).
 - This links Phase 4 to Phase 5: **late delivery costs bad reviews now *and* fewer repeat orders later.**
 
@@ -68,7 +68,7 @@ Customers whose first order was before March 2018 came back on another day **2.8
 
 | # | Insight | Recommendation |
 |---|---|---|
-| 1 | 97% buy once; growth depends on new customers | Make "2nd order within 90 days" a main KPI. Even a small rise is new money that needs no ad spend |
+| 1 | 97% buy once; growth depends on new customers | Make "2nd order within 90 days" a main KPI. Keep it cheap: Phase 6 shows returns add only about 2% to sales |
 | 2 | Most 2nd orders come within 1–3 months | Send a follow-up offer 2–6 weeks after delivery, with products from the same category |
 | 3 | Late first delivery = 1/3 fewer returns | Protect first orders most: route new customers' orders to the most reliable sellers and carriers (Phase 4); send an apology voucher when a first order is late |
 | 4 | Lost big spenders: 14k customers who gave 29% of GMV | Run a win-back campaign for them first. They are worth about 5x a low-value customer |

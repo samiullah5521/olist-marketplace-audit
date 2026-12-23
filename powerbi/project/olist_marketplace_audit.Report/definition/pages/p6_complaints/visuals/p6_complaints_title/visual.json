@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Non-delivery and missing items lead complaints; freight adds 16.6% to sales",
+                    "value": "Non-delivery and missing items lead complaints; freight charged = 16.6% of GMV",
                     "textStyle": {
                       "fontSize": "15pt",
                       "color": "#252423",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Complaint categories: keyword rules on review text (a review can have several). Freight = charged to customers, not carrier cost, so no profit is shown.",
+                    "value": "Reviews: all negative reviews 2016-2018, incl. canceled orders (keyword rules; a review can have several). Freight = charged to customers, not cost.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#605E5C"

@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Customer = customer_unique_id. Repeat = an order on a later day. Retention = % of a first-purchase month's customers who order again k months later.",
+                    "value": "Repeat = 2+ orders (same-day orders included). Back another day and Retention count only orders on a later day than the first. Customer = customer_unique_id.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#605E5C"

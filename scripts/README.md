@@ -9,7 +9,8 @@ what happens when you run it.
 
 | File | What it does |
 |---|---|
-| `01_create_olist_tables_with_constraints.sql` | Creates the core tables with data types, primary keys, CHECK constraints and foreign keys (only if they do not exist yet) |
+| `00_create_and_load_raw_tables.sql` | **Start here to rebuild:** creates 8 raw tables with the live schema and loads them from the CSVs, then checks the row counts. Run in a new, empty database, then run 02–05 |
+| `01_create_olist_tables_with_constraints.sql` | **Reference design, skip it when rebuilding** (stricter types than the live database). Creates the core tables with data types, primary keys, CHECK constraints and foreign keys (only if they do not exist yet) |
 | `02_create_customers_table_and_load_csv.sql` | Creates `customers`, bulk-loads it from the CSV and links `orders` to it |
 | `03_add_unique_order_id_and_foreign_keys.sql` | Makes `orders.order_id` unique and adds the 5 order/product/seller foreign keys |
 | `04_create_geolocation_zip_lookup_and_foreign_keys.sql` | Builds a one-row-per-ZIP lookup table and links customers, sellers and geolocation to it |
@@ -56,14 +57,14 @@ what happens when you run it.
 | `14_sample_reviews_per_new_complaint_category.sql` | 10 example reviews per new category, for a manual accuracy check |
 | `15_refine_invoice_and_shipping_keywords.sql` | Refined invoice and shipping-cost keywords, with 20 examples each |
 | `16_final_new_complaint_category_counts.sql` | Final counts for the 6 new categories (refined keywords), plus overall coverage |
-| `17_complaint_classification_v2_with_late_delivery.sql` | **Final classification (v2):** 12 categories including Late Delivery, partial deliveries and "veio errado"; counts and coverage |
+| `17_complaint_classification_v2_with_late_delivery.sql` | Classification v2 (replaced by v3 and v4): 12 categories including Late Delivery, partial deliveries and "veio errado"; counts and coverage |
 | `18_refine_invoice_and_shipping_rules.sql` | Invoice and Shipping Cost rules as "mention + problem phrase"; counts, flagged examples and possibly missed examples |
 | `19_invoice_and_shipping_rules_v2_before_after.sql` | Fixes found in file 18 (the `nfe` substring bug, loose freight patterns, bare "taxa de entrega"); old vs new rule comparison |
 | `20_explore_last_mile_pickup_complaints.sql` | New Last-mile failure signal: paid for delivery but had to collect at the post office; counts per pickup phrase and every matching comment |
-| `21_complaint_classification_v3_with_last_mile.sql` | **Current final classification (v3):** 13 categories, fixed Invoice and Shipping rules, plus Last-mile Failure; counts and coverage |
+| `21_complaint_classification_v3_with_last_mile.sql` | Classification v3 (replaced by v4): 13 categories, fixed Invoice and Shipping rules, plus Last-mile Failure; counts and coverage |
 | `22_profile_uncategorized_negative_reviews.sql` | What is in the uncategorized 46%: comment length, most frequent words and word pairs, and delivery facts vs categorized reviews |
 | `23_test_candidate_rules_for_missed_complaints.sql` | Tests 60 candidate keywords for the missed complaints: matches, new matches, an order-data check (% not delivered / late) against v3 benchmarks, 4 examples each, and the upper bound if all were adopted |
-| `24_complaint_classification_v4.sql` | **Current classification (v4):** v3 plus the keywords that passed file 23, and a fact-based delivery signal from the orders table; text coverage, text + facts groups, and examples of what is still unexplained |
+| `24_complaint_classification_v4.sql` | **Final classification (v4), used in the findings and the dashboard:** v3 plus the keywords that passed file 23, and a fact-based delivery signal from the orders table; text coverage, text + facts groups, and examples of what is still unexplained |
 | `25_revenue_definition_and_reconciliation.sql` | **Phase 3, step 1:** profiles order_items and order_payments, shows which order statuses carry money, reconciles items vs payments per order, compares candidate revenue totals, and counts orders per month to find incomplete months |
 | `26_monthly_product_gmv_trend.sql` | **Phase 3, step 2:** monthly Product GMV, orders, freight, average and median order GMV and month-over-month growth (Jan 2017 to Aug 2018); Jan–Aug 2018 vs 2017; growth split into orders vs order size; top 10 days |
 | `27_gmv_by_category_state_and_season.sql` | **Phase 3, step 3:** Product GMV by category (top 20, growth, 80% concentration, May 2018 peak), by customer state, by weekday and by time of day |
@@ -71,7 +72,7 @@ what happens when you run it.
 | `29_seller_scorecard.sql` | **Phase 4, step 2:** one scorecard per seller (orders, GMV, % late, % missed deadline, review), seller tiers, biggest and worst sellers, concentration of late orders |
 | `30_rfm_customer_segments.sql` | **Phase 5:** RFM per customer_unique_id: repeat rate, recency and spend spread, 7 rule-based segments, time to 2nd order, and repeat rate by first-order experience (review, late delivery, value, category) |
 | `31_cohort_retention.sql` | **Phase 6:** monthly cohorts by first-ever order: cohort size and first-order profile, retention matrix (month 0-12, unseen months blank), 90/180-day return per cohort, late vs on-time first order, weighted retention curve, revenue from returns |
-| `32_freight_and_opportunities.sql` | **Phase 7:** freight vs price (freight > price), freight share vs reviews (also on-time only), categories, weight x route, small orders, free-shipping threshold scenario, installments. States what cost data is missing (no profit) |
+| `32_freight_and_opportunities.sql` | **Phase 7:** freight vs price (freight > price, and average freight by price band), freight share vs reviews (also on-time only), categories, weight x route, small orders, free-shipping threshold scenario, installments. States what cost data is missing (no profit) |
 
 ## 05_reporting: data for the Power BI dashboard (Phase 8)
 
